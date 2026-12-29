@@ -1,7 +1,7 @@
-import {ticket,boxName,bonus,describe,cash,valueOfBox} from './core.js'
-import {sku,order,products,grades,colors,collect,name,cost,unit,combo} from "./core.js"
-import {skinFor} from "./skin.js"
-import {card,inspect} from "./flash.js"
+import {ticket,boxName,bonus,describe,cash,valueOfBox} from './core.js?v=261229b'
+import {sku,order,products,grades,colors,collect,name,cost,unit,combo} from "./core.js?v=261229b"
+import {skinFor} from "./skin.js?v=261229b"
+import {card,inspect} from "./flash.js?v=261229b"
 if(!order||!products.includes(sku))location.replace("./#draw")
 const aColor="#fc467e",bgColor="#422361"
 const $=x=>document.getElementById(x),c=foil.getContext('2d'),f=sparks.getContext('2d'),{min,max,cos,sin,PI}=Math

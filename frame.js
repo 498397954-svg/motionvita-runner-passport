@@ -1,4 +1,4 @@
-import {towns,grades,titles,key,photo} from './core.js'
+import {towns,grades,titles,key,photo} from './core.js?v=261229b'
 const accents=['#288d9e','#ab3334','#375faf','#d96822','#bb567d','#19785d','#ad432e','#65814e','#ba6980','#986f32','#977249','#287ca7']
 const load=url=>new Promise(done=>{let im=new Image;im.onload=()=>done(im);im.onerror=()=>done(null);im.src=url})
 export async function paint(canvas,r,frame,idx,trim,back=false,sample=false,city='',zoom=false){

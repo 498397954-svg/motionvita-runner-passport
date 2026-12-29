@@ -1,8 +1,8 @@
-import {ticket,boxName,bonus,describe,cash,valueOfBox} from './core.js'
-import {sku,order,products,name,cost,grades,colors,collect,next,single} from "./core.js"
-import {skinFor} from "./skin.js"
-import {product} from "./art.js"
-import {inspect,meta} from "./flash.js"
+import {ticket,boxName,bonus,describe,cash,valueOfBox} from './core.js?v=261229b'
+import {sku,order,products,name,cost,grades,colors,collect,next,single} from "./core.js?v=261229b"
+import {skinFor} from "./skin.js?v=261229b"
+import {product} from "./art.js?v=261229b"
+import {inspect,meta} from "./flash.js?v=261229b"
 if(!order||!products.includes(sku))location.replace("./#draw")
 const sealed=ticket?.ks.length>1||!single(sku),level=0,title=ticket?describe(ticket.ks):name(sku);let prize
 title1.textContent=boxName||title

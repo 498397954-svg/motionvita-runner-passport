@@ -1,4 +1,4 @@
-import {photo} from "./core.js"
+import {photo} from "./core.js?v=261229b"
 const cache=new Map()
 function image(url){if(!cache.has(url))cache.set(url,(async()=>{
  let img=new Image();img.src=url;await img.decode();return img})());return cache.get(url)}

@@ -7,8 +7,8 @@ const boxes={14:'jasmine-ten.svg',15:'beet-box.svg',16:'speed-box.svg',17:'160.w
 export const photo=k=>k===27?'cards-race.png':boxes[k]?'p-'+boxes[k]:src(k)
 export const items=k=>combo(k)?packs[k-24][4]:[[k,1]]
 export const params=new URLSearchParams(location.search),order=params.get('draw')
-export const next=(file,k=sku)=>file+'?sku='+k+'&draw='+encodeURIComponent(order||crypto.randomUUID())
-export function buy(k){location.assign('single.html?sku='+k+'&draw='+crypto.randomUUID())}
+export const next=(file,k=sku)=>file+'?v=261229b&sku='+k+'&draw='+encodeURIComponent(order||crypto.randomUUID())
+export function buy(k){location.assign('single.html?v=261229b&sku='+k+'&draw='+crypto.randomUUID())}
 export const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 export function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{alert('本机存储空间不足或未开启，请导出记录。')}}
 export const db=read('mvHub2',{cards:{},orders:{},points:0,history:[],imports:[]})
@@ -51,6 +51,6 @@ export const describe=ks=>ks.map(name).join(' + ')
 export function openTier(t){
  let ks=pools[t][pick(pools[t].map(r=>r[0]))].slice(1),token=crypto.randomUUID()
  db.tickets??={};db.tickets[token]={ks,t,date:Date.now(),city:Math.random()<.25?towns[Math.floor(Math.random()*12)]:'',trim:Math.random()<.15?['鎏金铭牌','极光织带','银翼框角'][Math.floor(Math.random()*3)]:''};save()
- if(read('mvHub2',{}).tickets?.[token])location.assign('single.html?draw='+token)
+ if(read('mvHub2',{}).tickets?.[token])location.assign('single.html?v=261229b&draw='+token)
 }
 export const ticket=db.tickets?.[order],sku=ticket?.ks[0]??Number(params.get("sku")),boxName=ticket?levels[ticket.t]+'盲盒 · '+cash(feesBox[ticket.t]):'',bonus=ticket?[ticket.city&&ticket.city+'限定',ticket.trim].filter(Boolean).join(' · '):''

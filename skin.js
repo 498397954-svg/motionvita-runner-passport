@@ -1,6 +1,6 @@
-import {ticket,boxName,bonus,describe,cash,valueOfBox} from './core.js'
-import {name as label,packs,colors,number} from "./core.js"
-import {grad} from './art.js'
+import {ticket,boxName,bonus,describe,cash,valueOfBox} from './core.js?v=261229b'
+import {name as label,packs,colors,number} from "./core.js?v=261229b"
+import {grad} from './art.js?v=261229b'
 export function skinFor(sku,logo){
  const skin=document.createElement('canvas');skin.width=720;skin.height=1000
  const p=skin.getContext('2d'),idx=sku-24,mystery=false

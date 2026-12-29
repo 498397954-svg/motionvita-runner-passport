@@ -1,4 +1,4 @@
-import {db,read,write,kits,complete,titles} from './core.js'
+import {db,read,write,kits,complete,titles} from './core.js?v=261229b'
 import {cities} from './geo.js'
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0')
 const now=new Date(),today=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)

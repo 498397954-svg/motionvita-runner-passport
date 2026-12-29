@@ -1,8 +1,8 @@
-import {db,grades,products,key,photo,name,cost,kits,complete,has,idOf,items,buy,unit,cash,price,combo,packs,read,write,fees,redeem,save,migrate,titles} from './core.js'
-import {card,inspect,meta} from './flash.js'
-import {skinFor} from './skin.js'
+import {db,grades,products,key,photo,name,cost,kits,complete,has,idOf,items,buy,unit,cash,price,combo,packs,read,write,fees,redeem,save,migrate,titles} from './core.js?v=261229b'
+import {card,inspect,meta} from './flash.js?v=261229b'
+import {skinFor} from './skin.js?v=261229b'
 import {atlas,cities} from './geo.js'
-import {recordForm,report,cityPoster} from './run.js'
+import {recordForm,report,cityPoster} from './run.js?v=261229b'
 const $=s=>document.querySelector(s),main=$('main'),sheet=$('#sheet'),img=$('header img')
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const tab=['home','draw','album','challenge','me'],nav=['足迹','拆盲盒','收藏馆','挑战','我的']
@@ -29,8 +29,8 @@ function home(){
 }
 function city(t,r=races(example?demo:runs())){let a=r.filter(o=>o.city===t);popup('<label>CITY PASSPORT</label><h2>'+esc(t)+'</h2>'+(a.length?'<div class="stamp">✦　'+esc(t)+'　/　'+a.length+' 场完赛</div>'+a.map(o=>row(esc(o.date+' · '+o.km+' km'),esc(o.clock))).join('')+(example?'':btn('frameCity','查看赛事框',t)+btn('stamp','导出城市纪念卡',t,'primary')):'<p>还没有这里的完赛记录。</p>')+btn('race','记录完赛',t))}
 function goal(){popup('<h2>下一场全马</h2><form id="target"><label>城市<input name="city" maxlength=18 required></label><label>比赛日期<input type=date name="date" required></label><label>目标用时（时:分）<input type=time name="time" required value="03:30"></label><button class="primary">保存目标</button></form>');$('#target').onsubmit=e=>{e.preventDefault();db.goal=Object.fromEntries(new FormData(e.target));save();sheet.close();home()}}
-import {paint} from './frame.js'
-import {levels,feesBox,odds,pools,openTier,describe,valueOfBox,towns} from './core.js'
+import {paint} from './frame.js?v=261229b'
+import {levels,feesBox,odds,pools,openTier,describe,valueOfBox,towns} from './core.js?v=261229b'
 let tier=0
 const tickets=()=>Object.entries(db.tickets||{}).reverse().filter(([id,t])=>/^[\da-f-]{36}$/.test(id)&&Number.isInteger(t.t)&&pools[t.t]?.some(a=>a.slice(1).join()==t.ks?.join()))
 function explain(t=tier){
@@ -38,7 +38,7 @@ function explain(t=tier){
 }
 function draw(){
  let t=tier,values=pools[t].map(a=>valueOfBox(a.slice(1)))
- main.innerHTML=lead('MOTIONVITA　/　MYSTERY DROP','随机补给盲盒','<button id="pool">奖池与概率</button>')+'<div class="atelier" style="--tone:'+['#eb476a','#358de3','#d99436','#9467f5'][t]+'"><div class="stage"><div class="cube"><img src="0.webp"><strong>0'+(t+1)+'</strong><b>RACE　/　SUPPLY</b><small>✦　MOTIONVITA　 ·　 42.195</small></div></div><section><label>SELECT YOUR BOX　 /　 0'+(t+1)+'</label><h2>'+levels[t]+'盲盒</h2><div class="tiers">'+levels.map((l,i)=>'<button class="'+(i===t?'active':'')+'">'+l+'<br><b>'+cash(feesBox[i])+'</b></button>').join('')+'</div><h3>补给价值　'+cash(Math.min(...values))+' – '+cash(Math.max(...values))+'</h3><p>先拆盒看补给，再揭晓闪卡。混合包、盒装和套餐还要撕开卡包。</p><div class="chance">'+grades.map((a,i)=>'<span>'+a+'<br><b>'+odds[t][i]+'%</b></span>').join('')+'</div><button id="startBox" class="primary">'+cash(feesBox[t])+'　模拟购买并拆盒　↗</button><p>仅体验，不扣款、不发货。另有机会获得城市限定卡和相框装饰。</p></section></div><h2>开盒记录</h2>'+ (tickets().map(([id,a])=>row(levels[a.t]+' · '+new Date(a.date).toLocaleDateString()+'<small>'+(a.done?describe(a.ks)+'　'+cash(valueOfBox(a.ks))+' '+esc(a.city)+' '+esc(a.trim):'尚未揭晓')+'</small>',a.done?'<a href="#hall">去装框 ↗</a>':'<a href="single.html?draw='+id+'">继续拆盒 →</a>')).join('')||'<p>第一次拆盒后，你的补给和城市印记会保存在这里。</p>')
+ main.innerHTML=lead('MOTIONVITA　/　MYSTERY DROP','随机补给盲盒','<button id="pool">奖池与概率</button>')+'<div class="atelier" style="--tone:'+['#eb476a','#358de3','#d99436','#9467f5'][t]+'"><div class="stage"><div class="cube"><img src="0.webp"><strong>0'+(t+1)+'</strong><b>RACE　/　SUPPLY</b><small>✦　MOTIONVITA　 ·　 42.195</small></div></div><section><label>SELECT YOUR BOX　 /　 0'+(t+1)+'</label><h2>'+levels[t]+'盲盒</h2><div class="tiers">'+levels.map((l,i)=>'<button class="'+(i===t?'active':'')+'">'+l+'<br><b>'+cash(feesBox[i])+'</b></button>').join('')+'</div><h3>补给价值　'+cash(Math.min(...values))+' – '+cash(Math.max(...values))+'</h3><p>先拆盒看补给，再揭晓闪卡。混合包、盒装和套餐还要撕开卡包。</p><div class="chance">'+grades.map((a,i)=>'<span>'+a+'<br><b>'+odds[t][i]+'%</b></span>').join('')+'</div><button id="startBox" class="primary">'+cash(feesBox[t])+'　模拟购买并拆盒　↗</button><p>仅体验，不扣款、不发货。另有机会获得城市限定卡和相框装饰。</p></section></div><h2>开盒记录</h2>'+ (tickets().map(([id,a])=>row(levels[a.t]+' · '+new Date(a.date).toLocaleDateString()+'<small>'+(a.done?describe(a.ks)+'　'+cash(valueOfBox(a.ks))+' '+esc(a.city)+' '+esc(a.trim):'尚未揭晓')+'</small>',a.done?'<a href="#hall">去装框 ↗</a>':'<a href="single.html?v=261229b&draw='+id+'">继续拆盒 →</a>')).join('')||'<p>第一次拆盒后，你的补给和城市印记会保存在这里。</p>')
  $('.tiers').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{tier=i;draw()});$('#pool').onclick=()=>explain();$('#startBox').onclick=e=>{e.target.disabled=true;openTier(t)}
 }
 let selected=0,preview=false
