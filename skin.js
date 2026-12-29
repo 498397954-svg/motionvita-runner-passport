@@ -1,3 +1,4 @@
+import {ticket,boxName,bonus,describe,cash,valueOfBox} from './core.js'
 import {name as label,packs,colors,number} from "./core.js"
 import {grad} from './art.js'
 export function skinFor(sku,logo){
@@ -6,7 +7,7 @@ export function skinFor(sku,logo){
  function text(str,x,y,n,col='#fff',font='bold'){p.font=font+' '+n+'px Arial,sans-serif';p.fillStyle=col;p.fillText(str,x,y,640)}
 
  let [name,num,sub,value,items,a,b]=idx>=0?packs[idx]:[label(sku),number(sku%12),'DOUBLE EDITION',0,[],'#fa3978',true?"#45237b":"#815120"]
- if(mystery){a='#b19aff';b='#482478';num='?';name='神秘补给';sub='MYSTERY PACK'}
+ if(ticket?.ks.length>1){num="MV";name="混合补给";sub=ticket.ks.length+" CARDS"}else if(mystery){a='#b19aff';b='#482478';num='?';name='神秘补给';sub='MYSTERY PACK'}
  p.clearRect(0,0,720,1000);p.save();p.beginPath()
  for(let i=0;i<=720;i+=12)p.lineTo(i,i%24?0:10)
  for(let i=720;i>=0;i-=12)p.lineTo(i,i%24?1000:990)
@@ -15,7 +16,7 @@ export function skinFor(sku,logo){
  p.strokeStyle='#fff6';p.lineWidth=2
  for(let j=0;j<12;j++){p.beginPath();p.ellipse(310,530,445+j*12,145+j*15,-.54,0,Math.PI*2);p.stroke()}
  p.save();p.filter='brightness(0) invert(1)';p.drawImage(logo,6,123,333,153);p.restore()
- p.textAlign='right';text('MV   /   0'+(idx<0?'S':idx+1),656,196,27);text(idx>=0?'06   CARDS':'02   CARDS',656,235,22,'#fffc')
+ p.textAlign='right';text('MV   /   0'+(idx<0?'S':idx+1),656,196,27);text(ticket?.ks.length>1?ticket.ks.length+' CARDS':idx>=0?'06   CARDS':'02   CARDS',656,235,22,'#fffc')
  p.textAlign='center'
  let metal=grad(p,122,280,530,675,['#e5feff','#fff','#ffcce3','#fffffb','#9ee1ff','#fff'])
  p.save();p.translate(335,648);p.scale(.87,1.12);p.shadowColor='#11062866';p.shadowOffsetY=13;text(num,0,0,num==='冬'?318:426,metal,'italic 1000');p.restore()

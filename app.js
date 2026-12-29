@@ -1,12 +1,13 @@
+import {ticket,boxName,bonus,describe,cash,valueOfBox} from './core.js'
 import {sku,order,products,name,cost,grades,colors,collect,next,single} from "./core.js"
 import {skinFor} from "./skin.js"
 import {product} from "./art.js"
 import {inspect,meta} from "./flash.js"
 if(!order||!products.includes(sku))location.replace("./#draw")
-const sealed=!single(sku),level=0,title=name(sku);let prize
-title1.textContent=title
-document.querySelector('small').textContent=cost(sku)+' · 模拟体验'
-const $=id=>document.getElementById(id),c=$('art').getContext('2d'),b=$('bg').getContext('2d'),{sin,cos,PI,abs,min,max}=Math,clamp=t=>min(1,max(0,t)),smooth=t=>clamp(t)**2*(3-2*clamp(t)),pink=level?colors[level]:'#e51a5e'
+const sealed=ticket?.ks.length>1||!single(sku),level=0,title=ticket?describe(ticket.ks):name(sku);let prize
+title1.textContent=boxName||title
+document.querySelector('small').textContent=(ticket?'随机补给':cost(sku))+' · 模拟体验'
+const $=id=>document.getElementById(id),c=$('art').getContext('2d'),b=$('bg').getContext('2d'),{sin,cos,PI,abs,min,max}=Math,clamp=t=>min(1,max(0,t)),smooth=t=>clamp(t)**2*(3-2*clamp(t)),pink=ticket?['#b33964','#176bbe','#b46f20','#7143c4'][ticket.t]:level?colors[level]:'#e51a5e'
 let logo=document.images[0];await logo.decode()
 let scan=sealed?skinFor(sku,logo):await product(sku)
 let r=scan.width,d=scan.height,l=0,u=0
@@ -22,7 +23,7 @@ for(let i=0;i<4;i++){
 let p=surface(960,960);p.fillStyle=grad(p,0,0,940,870,['#f8f6f4','#ece8e9','#c8c6cc']);p.fillRect(0,0,960,960)
 p.strokeStyle='#a39ba65c';p.lineWidth=3
 for(let j=0;j<8;j++){p.beginPath();p.ellipse(790,640,660+j*31,228+j*27,-.52,0,PI*2);p.stroke()}
-if(i%2===0){p.drawImage(logo,38,232,884,407);type(p,'T R A C K    S E R I E S     /     0 1',480,708,24,'#361f30');type(p,sku>=24&&sku<27?'套 餐 补 给 盲 盒':'单 品 补 给 盲 盒',480,774,39,'#241825')}
+if(i%2===0){p.drawImage(logo,38,232,884,407);type(p,'T R A C K    S E R I E S     /     0 1',480,708,24,'#361f30');type(p,ticket?'随 机 补 给 盲 盒':sku>=24&&sku<27?'套 餐 补 给 盲 盒':'单 品 补 给 盲 盒',480,774,39,'#241825')}
 else{type(p,'MV',480,625,382,pink,'italic 900');type(p,'42.195 KM     /     RACE DAY',480,731,29,'#292130')}
 p.fillStyle=grad(p,0,0,950,180,['#ff477d',pink,'#bb0043']);p.fillRect(0,0,960,201);type(p,i%2?'///    42.195 KM':'M O T I O N V I T A',480,124,40)
 p.fillStyle='#2c1226';p.fillRect(0,201,960,37);p.fillStyle=pink;p.fillRect(0,911,960,49)
@@ -117,7 +118,7 @@ function frame(ms){
  if(mode===2&&q>=2.8){
  mode=3;auto=false;actions.hidden=false;title1.textContent=sealed?'抽到专属卡包':title;title1.style.opacity=1;document.querySelector('small').style.opacity=1
  if(!sealed){prize=collect(sku,order)[0];setTimeout(()=>{if(!document.querySelector('dialog'))inspect(prize.id,prize.g,prize.fresh?'首次获得':'重复卡 +1 分',true)},540)}
- detail.textContent=sealed?title+' · '+cost(sku):grades[prize.g]+' · '+meta(prize.id)[4]+' · '+meta(prize.id)[5]
+ if(ticket){document.querySelector('small').textContent=boxName+' · 模拟体验';detail.textContent=title+' · 价值 '+cash(valueOfBox(ticket.ks))+(bonus?' · '+bonus:'');if(!sealed)again.textContent='放入荣誉馆'}else detail.textContent=sealed?title+' · '+cost(sku):grades[prize.g]+' · '+meta(prize.id)[4]+' · '+meta(prize.id)[5]
  card.textContent=sealed?'继续撕卡包 →':'查看收藏卡'
  }
  c.clearRect(0,0,W,H)
@@ -169,7 +170,7 @@ for(let el of [rail,art]){
 }
 rail.onkeydown=e=>{if(!auto&&mode<2&&['ArrowRight','ArrowUp','Enter',' '].includes(e.key)){e.preventDefault();enable();target=clamp(target+.251)}}
 skip.onclick=()=>{enable();auto=true;drag=null;skip.hidden=true}
-again.onclick=()=>location.href='./#album'
+again.onclick=()=>location.href=ticket&&!sealed?'./#hall':'./#album'
 card.onclick=()=>sealed?location.replace(next('tear.html')):inspect(prize.id,prize.g)
 requestAnimationFrame(frame)
 skip.disabled=false

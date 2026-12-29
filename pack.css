@@ -22,3 +22,4 @@ main{text-align:center}#selection,#results{min-height:max(460px,82svh);display:f
 header img:last-child{filter:brightness(0) invert(1);mix-blend-mode:normal}
 #deck{gap:40px 1vw;margin-bottom:50px}.tile{width:min(15vw,23vh,211px);aspect-ratio:560/810}.tile .front{display:block;border:0;background:none}.tile .front:after{display:none}.tile small{display:block;position:absolute;bottom:-24px;left:0;right:0;font-size:12px;letter-spacing:0;opacity:0;transition:opacity .4s}.tile.show small{opacity:1}#deck.solo .tile{width:min(54vw,32vh)}.sheet button{margin:0}.sheet .close{padding:0}#results h1{margin:8px 0}nav a{font-size:14px}
 @media(max-width:760px){#deck{gap:35px 7px}.tile{width:min(30vw,14vh);min-width:85px}#selection{min-height:75svh}}
+#results #heading{font-size:clamp(17px,3vw,30px);line-height:1.3;max-width:95%;margin:12px auto}#amount{line-height:1.6}

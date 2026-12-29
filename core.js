@@ -6,7 +6,7 @@ export const price=k=>k===27?null:combo(k)?packs[k-24][3]:units[k%12][k>=12?2:1]
 const boxes={14:'jasmine-ten.svg',15:'beet-box.svg',16:'speed-box.svg',17:'160.webp',18:'race-box.svg',19:'199.webp',21:'183.webp'}
 export const photo=k=>k===27?'cards-race.png':boxes[k]?'p-'+boxes[k]:src(k)
 export const items=k=>combo(k)?packs[k-24][4]:[[k,1]]
-export const params=new URLSearchParams(location.search),sku=Number(params.get('sku')),order=params.get('draw')
+export const params=new URLSearchParams(location.search),order=params.get('draw')
 export const next=(file,k=sku)=>file+'?sku='+k+'&draw='+encodeURIComponent(order||crypto.randomUUID())
 export function buy(k){location.assign('single.html?sku='+k+'&draw='+crypto.randomUUID())}
 export const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
@@ -32,9 +32,25 @@ export function migrate(legacy,foil){
 if(!db.migrated){migrate(read('motionVault1',{}),read('mvFoil',[]));db.migrated=true;save()}
 export function collect(k,token){
  const serial=k+'-'+token;if(db.orders[serial])return db.orders[serial]
- const group=combo(k)?[...items(k),[k,1]]:single(k)?[[k,1]]:[[k,1],[k,1]]
- const results=group.map(([s,q])=>({...add(idOf(s),rank(Math.random()),name(k)),q,s}))
- db.orders[serial]=results;save();return results
+ const group=ticket?.ks.length>1?ticket.ks.map(x=>[x,1]):combo(k)?[...items(k),[k,1]]:single(k)?[[k,1]]:[[k,1],[k,1]]
+ const results=group.map(([s,q])=>({...add(idOf(s),ticket?pick(odds[ticket.t]):rank(Math.random()),boxName||name(k)),q,s}))
+ if(ticket){ticket.done=true;ticket.idx=results[0].id*4+results[0].g};db.orders[serial]=results;save();return results
 }
 export const fees=[3,6,12,24]
 export function redeem(i,g){if(db.cards[i*4+g]||db.points<fees[g])return;db.points-=fees[g];add(i,g,'积分兑换');save()}
+export const towns='厦门 北京 上海 广州 武汉 杭州 重庆 成都 无锡 兰州 西安 青岛'.split(' ')
+export const levels=['尝鲜','进阶','巅峰','至尊'],feesBox=[990,2990,5990,9900],odds=[[75,20,4,1],[60,30,8,2],[45,35,16,4],[30,40,22,8]]
+
+export const pools=[
+ [[22,2],[21,3],[20,9],[10,4],[8,5],[7,10],[7,11],[5,3,10]],
+ [[25,3,9],[24,10,11],[19,4,5],[15,2,9,10],[9,21],[5,24],[3,14]],
+ [[30,4,10,11,0],[25,5,7,9,3,11],[25,21],[7,24],[5,25],[6,14,3,9],[2,26]],
+ [[33,14,0],[25,21,3,9],[12,24,11,10],[8,25,4,3],[5,15],[4,16],[3,17],[2,18],[2,19],[2,8],[3,26],[1,26,14,21]]]
+export const valueOfBox=ks=>ks.reduce((n,k)=>n+price(k),0),pick=(weights,x=Math.random())=>{let a=x*100;return weights.findIndex(w=>(a-=w)<0)}
+export const describe=ks=>ks.map(name).join(' + ')
+export function openTier(t){
+ let ks=pools[t][pick(pools[t].map(r=>r[0]))].slice(1),token=crypto.randomUUID()
+ db.tickets??={};db.tickets[token]={ks,t,date:Date.now(),city:Math.random()<.25?towns[Math.floor(Math.random()*12)]:'',trim:Math.random()<.15?['鎏金铭牌','极光织带','银翼框角'][Math.floor(Math.random()*3)]:''};save()
+ if(read('mvHub2',{}).tickets?.[token])location.assign('single.html?draw='+token)
+}
+export const ticket=db.tickets?.[order],sku=ticket?.ks[0]??Number(params.get("sku")),boxName=ticket?levels[ticket.t]+'盲盒 · '+cash(feesBox[ticket.t]):'',bonus=ticket?[ticket.city&&ticket.city+'限定',ticket.trim].filter(Boolean).join(' · '):''

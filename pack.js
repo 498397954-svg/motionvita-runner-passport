@@ -1,3 +1,4 @@
+import {ticket,boxName,bonus,describe,cash,valueOfBox} from './core.js'
 import {sku,order,products,grades,colors,collect,name,cost,unit,combo} from "./core.js"
 import {skinFor} from "./skin.js"
 import {card,inspect} from "./flash.js"
@@ -56,7 +57,7 @@ openPack.onclick=()=>{if(state==='ready'){prepare();state='auto';active=null}}
 function show(){
  selection.hidden=true;results.hidden=false
  const prizes=collect(sku,order),buttons=[]
- heading.textContent=name(sku);amount.textContent=cost(sku)+' · '+prizes.length+' 张卡'
+ heading.textContent=ticket?describe(ticket.ks):name(sku);amount.textContent=(ticket?cash(valueOfBox(ticket.ks))+(bonus?' · '+bonus:''):cost(sku))+' · '+prizes.length+' 张卡'
  note.textContent='点卡背翻开，点正面放大'
  prizes.forEach(({id,g,fresh,s,q},j)=>{
  let b=document.createElement('button');buttons.push(b);b.className='tile'
@@ -75,6 +76,6 @@ function show(){
  })
  flip.onclick=()=>{flip.hidden=true;buttons.forEach((b,j)=>setTimeout(()=>{if(!b.classList.contains('show'))b.click()},j*300))}
 }
-back.onclick=()=>location.href='./#album'
+if(ticket)back.textContent='放入荣誉馆';back.onclick=()=>location.href=ticket?'./#hall':'./#album'
 document.body.style.setProperty('--a',aColor);document.body.style.setProperty('--b',bgColor)
 onresize=size;size();requestAnimationFrame(tick);openPack.disabled=false
